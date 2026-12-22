@@ -10,18 +10,21 @@ const PROJECTS = [
     name: 'Cinemax',
     description: 'A movie review site with 300 movies from TMDB. It has live search, genre filters, member reviews, admin tools and email-confirmed accounts.',
     stack: ['C#', 'ASP.NET Core MVC', 'EF Core', 'SQLite'],
+    result: 'TODO: one real result, like users, speed or tests passing',
     github: 'https://github.com/lorris02/Cinemax'
   },
   {
     name: 'Wordloom',
     description: 'A vocabulary app. You save words you don’t know, practise them with active recall and review them over time.',
     stack: ['JavaScript', 'Node.js', 'MySQL'],
+    result: 'TODO: one real result, like users, speed or tests passing',
     github: 'https://github.com/lorris02/Wordloom'
   },
   {
     name: 'TriggerLog',
     description: 'A food and symptom journal. You log meals, rate your symptoms and search your history. It has light and dark themes.',
     stack: ['Node.js', 'Express', 'Handlebars', 'MongoDB'],
+    result: 'TODO: one real result, like users, speed or tests passing',
     github: 'https://github.com/lorris02/Triggerlog'
   }
 ];
@@ -66,7 +69,7 @@ const CERTIFICATES = [
     group: 'training',
     title: 'Web Design and WordPress',
     issuer: 'TODO: issuer',
-    year: 'TODO: year',
+    year: '2023',
     done: true,
     note: 'Earlier training.',
     url: 'TODO: link',
@@ -76,7 +79,7 @@ const CERTIFICATES = [
     group: 'training',
     title: 'UI/UX Design',
     issuer: 'TODO: issuer',
-    year: 'TODO: year',
+    year: '2022',
     done: true,
     note: 'Earlier training.',
     url: 'TODO: link',
@@ -178,9 +181,12 @@ function renderProjects() {
     <li class="project reveal">
       <div>
         <h3 class="project__title">${escapeHtml(project.name)}</h3>
-        <p class="project__stack mono">${project.stack.map(escapeHtml).join(' / ')}</p>
+        <ul class="project__stack" aria-label="Built with">${project.stack.map((name) => `<li class="tag">${escapeHtml(name)}</li>`).join('')}</ul>
       </div>
-      <p class="project__description">${escapeHtml(project.description)}</p>
+      <div>
+        <p>${escapeHtml(project.description)}</p>
+        ${whenReady(project.result, (result) => `<p class="project__result">${result}</p>`)}
+      </div>
       <a class="project__link" href="${escapeHtml(project.github)}" target="_blank" rel="noopener" aria-label="${escapeHtml(project.name)} on GitHub">
         <svg class="project__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-github"/></svg>GitHub
       </a>
@@ -194,7 +200,7 @@ function certificateCard(certificate) {
   const title = escapeHtml(certificate.title);
 
   return `
-    <li class="cert-group__item reveal">
+    <li class="cert-group__item">
       <article class="cert">
         <div class="cert__body">
           <div class="cert__badge">${whenReady(certificate.image, (src) => `<img class="cert__image" src="${src}" alt="${title} certificate">`) || icon}</div>
@@ -218,11 +224,50 @@ function renderCertificates() {
     const certificates = ready.filter((certificate) => certificate.group === group);
     if (!certificates.length) return '';
     return `
-      <div class="cert-group">
-        <h3 class="cert-group__title">${escapeHtml(name)}<span class="cert-group__count" aria-hidden="true">${certificates.length}</span></h3>
-        <ul class="cert-group__list">${certificates.map(certificateCard).join('')}</ul>
+      <div class="cert-group reveal">
+        <div class="cert-group__head">
+          <h3 class="cert-group__title">${escapeHtml(name)}</h3>
+          <span class="cert-group__count" aria-hidden="true">${certificates.length}</span>
+          <div class="cert-group__controls" hidden>
+            <button class="cert-group__button" type="button" data-direction="-1" aria-label="Previous certificates">←</button>
+            <button class="cert-group__button" type="button" data-direction="1" aria-label="Next certificates">→</button>
+          </div>
+        </div>
+        <div class="cert-group__scroller" role="region" aria-label="${escapeHtml(name)} certificates">
+          <ul class="cert-group__list">${certificates.map(certificateCard).join('')}</ul>
+        </div>
       </div>`;
   }).join('');
+}
+
+function setupCertificateScroll() {
+  selectAll('.cert-group').forEach((group) => {
+    const scroller = group.querySelector('.cert-group__scroller');
+    const controls = group.querySelector('.cert-group__controls');
+    const buttons = [...controls.children];
+
+    const update = () => {
+      const hiddenWidth = scroller.scrollWidth - scroller.clientWidth;
+      const canScroll = hiddenWidth > 1;
+      controls.hidden = !canScroll;
+      if (canScroll) scroller.tabIndex = 0;
+      else scroller.removeAttribute('tabindex');
+      buttons[0].setAttribute('aria-disabled', String(scroller.scrollLeft <= 1));
+      buttons[1].setAttribute('aria-disabled', String(scroller.scrollLeft >= hiddenWidth - 1));
+    };
+
+    controls.addEventListener('click', (event) => {
+      const button = event.target.closest('.cert-group__button');
+      if (!button) return;
+      scroller.scrollBy({
+        left: Number(button.dataset.direction) * scroller.clientWidth * 0.8,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      });
+    });
+    scroller.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(scroller);
+    update();
+  });
 }
 
 const videoTag = (clip) => `<video class="video" src="${escapeHtml(clip.src)}" controls playsinline preload="metadata" aria-label="${isReady(clip.title) ? escapeHtml(clip.title) : 'Clip'}"></video>`;
@@ -437,6 +482,7 @@ renderPortrait();
 renderCovers();
 renderProjects();
 renderCertificates();
+setupCertificateScroll();
 revealFilledPanels();
 setupDoors();
 setupCritters();
