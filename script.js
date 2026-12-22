@@ -440,6 +440,12 @@ function setupCritters() {
           <g class="critter__frame critter__frame--second">${critterFrame(frames[1], color)}</g>
         </svg>
       </div>`;
+    const body = critter.querySelector('.critter__body');
+    const sprite = critter.querySelector('.critter__svg');
+    body.addEventListener('click', () => {
+      if (!reducedMotion.matches) sprite.classList.add('critter__svg--jump');
+    });
+    sprite.addEventListener('animationend', () => sprite.classList.remove('critter__svg--jump'));
     walkOnScreen.observe(critter);
   });
 }

@@ -391,10 +391,10 @@ p {
   --delay: 0s;
 
   position: absolute;
-  top: -15px;
+  top: -45px;
   right: 0;
   left: 0;
-  height: 14px;
+  height: 44px;
   overflow: hidden;
   pointer-events: none;
   container-type: inline-size;
@@ -425,6 +425,14 @@ p {
   width: 22px;
   height: 14px;
   animation: critter-patrol var(--duration) linear var(--delay) infinite paused;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.critter__body::before {
+  content: "";
+  position: absolute;
+  inset: -16px -12px 0;
 }
 
 .critter__svg {
@@ -432,6 +440,10 @@ p {
   width: 22px;
   height: 14px;
   shape-rendering: crispedges;
+}
+
+.critter__svg--jump {
+  animation: critter-jump 0.5s;
 }
 
 .critter__frame {
@@ -1369,6 +1381,19 @@ p {
 
   100% {
     transform: translateX(0) scaleX(-1);
+  }
+}
+
+@keyframes critter-jump {
+  0%,
+  100% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+
+  50% {
+    transform: translateY(-24px);
+    animation-timing-function: ease-in;
   }
 }
 
