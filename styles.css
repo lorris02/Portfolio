@@ -1125,6 +1125,10 @@ p {
   font-size: clamp(18px, 2vw, 21px);
 }
 
+.contact__resume {
+  margin-top: 26px;
+}
+
 .reach {
   margin: 0;
   padding: 0;

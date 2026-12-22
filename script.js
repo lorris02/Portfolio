@@ -1,5 +1,7 @@
 const PHOTO = 'TODO: images/me.jpg';
 
+const RESUME = 'TODO: docs/Jonathan_Ilori_Resume.pdf';
+
 const COVERS = {
   gym: 'TODO: images/gym-cover.jpg',
   game: 'TODO: images/game-cover.jpg'
@@ -166,6 +168,14 @@ function renderPortrait() {
   portrait.hidden = false;
 }
 
+function renderResume() {
+  if (!isReady(RESUME)) return;
+  const link = select('#resume');
+  link.href = RESUME;
+  link.download = '';
+  link.hidden = false;
+}
+
 function renderCovers() {
   Object.entries(COVERS).filter(([, src]) => isReady(src)).forEach(([name, src]) => {
     const cover = new Image();
@@ -198,6 +208,7 @@ function certificateCard(certificate) {
   const doneText = isReady(certificate.year) ? `Completed ${escapeHtml(certificate.year)}` : 'Completed';
   const icon = '<svg class="cert__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg>';
   const title = escapeHtml(certificate.title);
+  const proof = [certificate.url, certificate.image].find(isReady);
 
   return `
     <li class="cert-group__item">
@@ -211,7 +222,7 @@ function certificateCard(certificate) {
           </div>
           <div class="cert__foot">
             <span class="cert__state cert__state--${certificate.done ? 'done' : 'now'}">${certificate.done ? doneText : 'In progress'}</span>
-            ${whenReady(certificate.url, (url) => `<a class="chip" href="${url}" target="_blank" rel="noopener" aria-label="View ${title} certificate">View ↗</a>`)}
+            ${whenReady(proof, (url) => `<a class="chip" href="${url}" target="_blank" rel="noopener" aria-label="View ${title} certificate">View ↗</a>`)}
           </div>
         </div>
       </article>
@@ -479,6 +490,7 @@ function setupCurrentSection() {
 }
 
 renderPortrait();
+renderResume();
 renderCovers();
 renderProjects();
 renderCertificates();
