@@ -1,5 +1,3 @@
-const PHOTO = 'TODO: images/me.jpg';
-
 const RESUME = 'TODO: docs/Jonathan_Ilori_Resume.pdf';
 
 const COVERS = {
@@ -12,22 +10,22 @@ const PROJECTS = [
     name: 'Cinemax',
     description: 'A movie review site with 300 movies from TMDB. It has live search, genre filters, member reviews, admin tools and email-confirmed accounts.',
     stack: ['C#', 'ASP.NET Core MVC', 'EF Core', 'SQLite'],
-    result: 'TODO: one real result, like users, speed or tests passing',
+    result: 'Covered by 61 automated MSTest tests for permissions, request security, email flows and the TMDB client.',
     github: 'https://github.com/lorris02/Cinemax'
   },
   {
     name: 'Wordloom',
     description: 'A vocabulary app. You save words you don’t know, practise them with active recall and review them over time.',
     stack: ['JavaScript', 'Node.js', 'MySQL'],
-    result: 'TODO: one real result, like users, speed or tests passing',
+    result: '15+ features, including flashcards, quizzes, AI sentence feedback and AI stories, backed by 28 automated tests that run on every push through GitHub Actions.',
     github: 'https://github.com/lorris02/Wordloom'
   },
   {
     name: 'TriggerLog',
     description: 'A food and symptom journal. You log meals, rate your symptoms and search your history. It has light and dark themes.',
     stack: ['Node.js', 'Express', 'Handlebars', 'MongoDB'],
-    result: 'TODO: one real result, like users, speed or tests passing',
-    github: 'https://github.com/lorris02/Triggerlog'
+    result: 'Full create, read, update, delete and search, with each symptom rated from 1 to 10, on Express and MongoDB.',
+    github: 'https://github.com/lorris02/COMP2068JSFrameworks/tree/main/ASSIGNMENT02/TriggerLog'
   }
 ];
 
@@ -99,31 +97,6 @@ const CERTIFICATES = [
   }
 ];
 
-const GYM_CLIPS = [
-  { src: 'TODO: clips/gym-1.mp4', title: 'TODO: session title', note: 'TODO: the lift or the workout' },
-  { src: 'TODO: clips/gym-2.mp4', title: 'TODO: session title', note: 'TODO: the lift or the workout' },
-  { src: 'TODO: clips/gym-3.mp4', title: 'TODO: session title', note: 'TODO: the lift or the workout' },
-  { src: 'TODO: clips/gym-4.mp4', title: 'TODO: session title', note: 'TODO: the lift or the workout' }
-];
-
-const GYM_ACCOUNTS = [
-  { platform: 'TODO: app name', detail: 'Where I post my sessions', handle: 'TODO: handle', url: 'TODO: profile link' },
-  { platform: 'TODO: app name', detail: 'Where I log my workouts', handle: 'TODO: handle', url: 'TODO: profile link' }
-];
-
-const GAME_CLIPS = [
-  { src: 'TODO: clips/game-1.mp4', title: 'TODO: clip title', note: 'TODO: game name and what happened' },
-  { src: 'TODO: clips/game-2.mp4', title: 'TODO: clip title', note: 'TODO: game name and what happened' },
-  { src: 'TODO: clips/game-3.mp4', title: 'TODO: clip title', note: 'TODO: game name and what happened' },
-  { src: 'TODO: clips/game-4.mp4', title: 'TODO: clip title', note: 'TODO: game name and what happened' }
-];
-
-const GAME_ACCOUNTS = [
-  { game: 'TODO: game name', platform: 'TODO: platform', username: 'TODO: username' },
-  { game: 'TODO: game name', platform: 'TODO: platform', username: 'TODO: username' },
-  { game: 'TODO: game name', platform: 'TODO: platform', username: 'TODO: username' }
-];
-
 const SPRITES = {
   bug: {
     color: 'var(--accent)',
@@ -160,13 +133,6 @@ const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => HTML_ENT
 
 const isReady = (value) => Boolean(value) && !value.startsWith('TODO:');
 const whenReady = (value, render) => (isReady(value) ? render(escapeHtml(value)) : '');
-
-function renderPortrait() {
-  if (!isReady(PHOTO)) return;
-  const portrait = select('#portrait');
-  portrait.innerHTML = `<img class="portrait__image" src="${escapeHtml(PHOTO)}" alt="Jonathan Ilori">`;
-  portrait.hidden = false;
-}
 
 function renderResume() {
   if (!isReady(RESUME)) return;
@@ -281,144 +247,6 @@ function setupCertificateScroll() {
   });
 }
 
-const videoTag = (clip) => `<video class="video" src="${escapeHtml(clip.src)}" controls playsinline preload="metadata" aria-label="${isReady(clip.title) ? escapeHtml(clip.title) : 'Clip'}"></video>`;
-
-const pauseOffScreen = new IntersectionObserver((entries) => {
-  entries.filter((entry) => !entry.isIntersecting).forEach((entry) => entry.target.pause());
-});
-
-function renderGym() {
-  const clips = GYM_CLIPS.filter((clip) => isReady(clip.src));
-  const accounts = GYM_ACCOUNTS.filter((account) => isReady(account.platform) && isReady(account.handle));
-
-  select('#gym-clips').innerHTML = clips.map((clip) => `
-    <figure class="reel__item">
-      <div class="reel__frame">${videoTag(clip)}</div>
-      <figcaption class="reel__caption">
-        ${whenReady(clip.title, (title) => `<span class="reel__title">${title}</span>`)}
-        ${whenReady(clip.note, (note) => `<span class="reel__note">${note}</span>`)}
-      </figcaption>
-    </figure>`).join('');
-  selectAll('#gym-clips video').forEach((video) => pauseOffScreen.observe(video));
-
-  select('#gym-accounts').innerHTML = accounts.map((account) => `
-    <li class="account">
-      <div>
-        <span class="account__name">${escapeHtml(account.platform)}</span>
-        ${whenReady(account.detail, (detail) => `<span class="account__detail">${detail}</span>`)}
-      </div>
-      <span class="account__handle">${escapeHtml(account.handle)}</span>
-      ${whenReady(account.url, (url) => `<a class="chip account__action" href="${url}" target="_blank" rel="noopener" aria-label="Open my ${escapeHtml(account.platform)} profile">Open ↗</a>`)}
-    </li>`).join('');
-
-  select('#gym-clips').hidden = !clips.length;
-  select('#gym .panel__note').hidden = !clips.length;
-  select('#gym .accounts').hidden = !accounts.length;
-  return clips.length + accounts.length > 0;
-}
-
-function showGameClip(clips, index) {
-  const clip = clips[index];
-  select('#game-screen').innerHTML = videoTag(clip);
-  select('#game-caption').innerHTML =
-    whenReady(clip.title, (title) => `<span class="player__title">${title}</span>`) +
-    whenReady(clip.note, (note) => `<span class="player__note">${note}</span>`);
-  selectAll('.clip-button').forEach((button, position) => {
-    button.setAttribute('aria-pressed', String(position === index));
-  });
-  pauseOffScreen.observe(select('#game-screen video'));
-}
-
-async function copyUsername(button) {
-  try {
-    await navigator.clipboard.writeText(button.dataset.copy);
-    button.textContent = 'Copied';
-  } catch {
-    button.textContent = 'Can’t copy';
-  }
-  setTimeout(() => {
-    button.textContent = 'Copy';
-  }, 1800);
-}
-
-function renderGame() {
-  const clips = GAME_CLIPS.filter((clip) => isReady(clip.src));
-  const accounts = GAME_ACCOUNTS.filter((account) => isReady(account.game) && isReady(account.username));
-
-  select('#game-clips').innerHTML = clips.map((clip, index) => `
-    <button class="clip-button" type="button" data-index="${index}" aria-pressed="false">
-      <span class="clip-button__number">Clip ${index + 1}</span>
-      ${whenReady(clip.title, (title) => `<span class="clip-button__title">${title}</span>`)}
-    </button>`).join('');
-  select('#game-clips').addEventListener('click', (event) => {
-    const button = event.target.closest('.clip-button');
-    if (button) showGameClip(clips, Number(button.dataset.index));
-  });
-  if (clips.length) showGameClip(clips, 0);
-
-  select('#game-accounts').innerHTML = accounts.map((account) => `
-    <li class="account">
-      <div>
-        <span class="account__name">${escapeHtml(account.game)}</span>
-        ${whenReady(account.platform, (platform) => `<span class="account__detail">${platform}</span>`)}
-      </div>
-      <span class="account__handle">${escapeHtml(account.username)}</span>
-      <button class="chip account__action" type="button" data-copy="${escapeHtml(account.username)}" aria-label="Copy username for ${escapeHtml(account.game)}">Copy</button>
-    </li>`).join('');
-  select('#game-accounts').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-copy]');
-    if (button) copyUsername(button);
-  });
-
-  select('#game-player').hidden = !clips.length;
-  select('#game .panel__note').hidden = !clips.length;
-  select('#game .accounts').hidden = !accounts.length;
-  return clips.length + accounts.length > 0;
-}
-
-function revealFilledPanels() {
-  const filled = { gym: renderGym(), game: renderGame() };
-  filled.any = filled.gym || filled.game;
-  selectAll('[data-needs]').forEach((element) => {
-    element.hidden = !filled[element.dataset.needs];
-  });
-}
-
-function setDoor(door, open) {
-  const drawer = select(`#${door.dataset.door}`);
-  door.setAttribute('aria-expanded', String(open));
-  drawer.classList.toggle('drawer--open', open);
-  drawer.inert = !open;
-}
-
-function openDoor(name) {
-  selectAll('.door').forEach((door) => setDoor(door, door.dataset.door === name));
-}
-
-function jumpToDoor(name) {
-  openDoor(name);
-  setTimeout(() => {
-    select(`.door--${name}`).focus({ preventScroll: true });
-    select(`#${name}`).scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-  }, reducedMotion.matches ? 0 : 120);
-}
-
-function setupDoors() {
-  selectAll('.door').forEach((door) => {
-    door.addEventListener('click', () => {
-      openDoor(door.getAttribute('aria-expanded') === 'true' ? null : door.dataset.door);
-    });
-  });
-  selectAll('[data-open]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      jumpToDoor(link.dataset.open);
-    });
-  });
-  const linked = selectAll('.door').find((door) => `#${door.dataset.door}` === location.hash);
-  if (linked && !linked.hidden) jumpToDoor(linked.dataset.door);
-}
-
 function critterFrame(rows, color) {
   return rows.flatMap((row, y) => [...row].map((pixel, x) => {
     if (pixel === '.') return '';
@@ -495,14 +323,11 @@ function setupCurrentSection() {
   selectAll('main > section').forEach((section) => trackSection.observe(section));
 }
 
-renderPortrait();
 renderResume();
 renderCovers();
 renderProjects();
 renderCertificates();
 setupCertificateScroll();
-revealFilledPanels();
-setupDoors();
 setupCritters();
 setupTheme();
 setupReveal();

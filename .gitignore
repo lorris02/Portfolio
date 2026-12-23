@@ -3,3 +3,5 @@ node_modules/
 /mockup/
 *.md
 !/README.md
+/clips/
+/images/me.jpg

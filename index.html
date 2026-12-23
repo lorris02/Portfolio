@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="stylesheet" href="styles.css?v=20261223">
 
   <script>
     try {
@@ -46,7 +46,9 @@
     "email": "mailto:ilorijonathan947@gmail.com",
     "sameAs": [
       "https://linkedin.com/in/jonathanilori",
-      "https://github.com/lorris02"
+      "https://github.com/lorris02",
+      "https://medium.com/@Lorris02",
+      "https://dev.to/lorris02"
     ]
   }
   </script>
@@ -60,7 +62,7 @@
       <nav class="nav" aria-label="Sections">
         <a class="nav__link" href="#projects">Projects</a>
         <a class="nav__link" href="#certificates">Certificates</a>
-        <a class="nav__link" href="#logged-off" data-needs="any" hidden>Logged off</a>
+        <a class="nav__link" href="#logged-off">Logged off</a>
         <a class="nav__link" href="#contact">Contact</a>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
@@ -82,7 +84,6 @@
           </div>
         </div>
         <div class="hero__side">
-          <figure class="portrait" id="portrait" hidden></figure>
           <ul class="jump" aria-label="Jump to">
             <li>
               <a class="jump__link" href="#projects">
@@ -91,17 +92,17 @@
                 <span class="jump__arrow" aria-hidden="true">↓</span>
               </a>
             </li>
-            <li data-needs="gym" hidden>
-              <a class="jump__link" href="#gym" data-open="gym">
+            <li>
+              <a class="jump__link" href="#gym">
                 <svg class="jump__icon" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 13h30"/><rect x="6" y="5" width="4" height="16" rx="1"/><rect x="24" y="5" width="4" height="16" rx="1"/></svg>
-                <span class="jump__text"><span class="jump__title">Gym</span><span class="jump__note">clips and where to find me</span></span>
+                <span class="jump__text"><span class="jump__title">Gym</span><span class="jump__note">what I do off screen</span></span>
                 <span class="jump__arrow" aria-hidden="true">↓</span>
               </a>
             </li>
-            <li data-needs="game" hidden>
-              <a class="jump__link" href="#game" data-open="game">
+            <li>
+              <a class="jump__link" href="#game">
                 <svg class="jump__icon" viewBox="0 0 34 26" aria-hidden="true"><path d="M9 5h16c4 0 6 2 7 6l1 6c1 5-4 7-7 4l-3-3h-12l-3 3c-3 3-8 1-7-4l1-6c1-4 3-6 7-6z"/><path d="M10 10v6M7 13h6"/></svg>
-                <span class="jump__text"><span class="jump__title">Game</span><span class="jump__note">clips and my usernames</span></span>
+                <span class="jump__text"><span class="jump__title">Game</span><span class="jump__note">add me on eFootball</span></span>
                 <span class="jump__arrow" aria-hidden="true">↓</span>
               </a>
             </li>
@@ -137,7 +138,7 @@
       </div>
     </section>
 
-    <section class="section section--raised" id="logged-off" data-needs="any" hidden>
+    <section class="section section--raised" id="logged-off">
       <div class="critter critter--logged-off" data-sprite="slime" aria-hidden="true"></div>
       <div class="container">
         <div class="section__head reveal">
@@ -145,59 +146,18 @@
           <p class="section__intro">When I'm not coding, I'm resting or doing one of these two.</p>
         </div>
         <div class="doors reveal">
-          <button class="door door--gym" id="door-gym" type="button" data-door="gym" data-needs="gym" aria-expanded="false" aria-controls="gym" hidden>
+          <article class="door door--gym" id="gym">
             <span class="door__label mono">Lift</span>
-            <span class="door__title">Gym</span>
-            <svg class="door__art" viewBox="0 0 150 90" aria-hidden="true"><path d="M40 84h70" opacity=".4"/><g class="door__lift"><path d="M4 45h142" stroke-width="2.4"/><rect x="18" y="14" width="11" height="62" rx="3"/><rect x="31" y="24" width="8" height="42" rx="2"/><rect x="121" y="14" width="11" height="62" rx="3"/><rect x="111" y="24" width="8" height="42" rx="2"/></g></svg>
-            <span class="door__note">My sessions on video and my gym accounts.</span>
-            <span class="door__arrow" aria-hidden="true">→</span>
-          </button>
-          <section class="drawer drawer--gym" id="gym" aria-labelledby="door-gym" data-needs="gym" inert hidden>
-            <div class="drawer__clip">
-              <div class="panel">
-                <div class="panel__head">
-                  <h3 class="panel__title">Gym</h3>
-                  <p class="panel__note">Swipe through my sessions.</p>
-                </div>
-                <div class="panel__columns">
-                  <div class="reel" id="gym-clips" role="group" tabindex="0" aria-label="Gym clips"></div>
-                  <div class="accounts">
-                    <h4 class="accounts__title">Find me at the gym</h4>
-                    <ul class="accounts__list" id="gym-accounts"></ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <button class="door door--game" id="door-game" type="button" data-door="game" data-needs="game" aria-expanded="false" aria-controls="game" hidden>
+            <h3 class="door__title">Gym</h3>
+            <svg class="door__art" viewBox="0 0 150 90" aria-hidden="true"><path d="M40 84h70" opacity=".4"/><g><path d="M4 45h142" stroke-width="2.4"/><rect x="18" y="14" width="11" height="62" rx="3"/><rect x="31" y="24" width="8" height="42" rx="2"/><rect x="121" y="14" width="11" height="62" rx="3"/><rect x="111" y="24" width="8" height="42" rx="2"/></g></svg>
+            <p class="door__note">What I do away from the screen.</p>
+          </article>
+          <article class="door door--game" id="game">
             <span class="door__label mono">Play</span>
-            <span class="door__title">Game</span>
-            <svg class="door__art" viewBox="0 0 150 90" aria-hidden="true"><path d="M44 18h62c12 0 18 7 21 18l6 24c3 13-9 20-18 13l-12-10H47L35 73c-9 7-21 0-18-13l6-24c3-11 9-18 21-18z"/><path d="M48 36v18M39 45h18"/><circle class="door__tap" cx="100" cy="38" r="5"/><circle class="door__tap door__tap--late" cx="111" cy="50" r="5"/></svg>
-            <span class="door__note">Some of my plays and my usernames, so you can add me.</span>
-            <span class="door__arrow" aria-hidden="true">→</span>
-          </button>
-          <section class="drawer drawer--game" id="game" aria-labelledby="door-game" data-needs="game" inert hidden>
-            <div class="drawer__clip">
-              <div class="panel">
-                <div class="panel__head">
-                  <h3 class="panel__title">Game</h3>
-                  <p class="panel__note">Pick a clip to watch it.</p>
-                </div>
-                <div class="panel__columns">
-                  <div class="player" id="game-player">
-                    <div class="player__screen" id="game-screen"></div>
-                    <div class="player__caption" id="game-caption" aria-live="polite"></div>
-                    <div class="player__clips" id="game-clips" role="group" aria-label="Clips"></div>
-                  </div>
-                  <div class="accounts">
-                    <h4 class="accounts__title">Add me</h4>
-                    <ul class="accounts__list" id="game-accounts"></ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+            <h3 class="door__title">Game</h3>
+            <svg class="door__art" viewBox="0 0 150 90" aria-hidden="true"><path d="M44 18h62c12 0 18 7 21 18l6 24c3 13-9 20-18 13l-12-10H47L35 73c-9 7-21 0-18-13l6-24c3-11 9-18 21-18z"/><path d="M48 36v18M39 45h18"/><circle cx="100" cy="38" r="5"/><circle cx="111" cy="50" r="5"/></svg>
+            <p class="door__note">I play eFootball. Add me: lorris26</p>
+          </article>
         </div>
       </div>
     </section>
@@ -235,6 +195,22 @@
               <span class="reach__arrow" aria-hidden="true">↗</span>
             </a>
           </li>
+          <li>
+            <a class="reach__link" href="https://medium.com/@Lorris02" target="_blank" rel="noopener">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg reach__svg--filled" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5.5"/><ellipse cx="16.5" cy="12" rx="2.7" ry="5.2"/><ellipse cx="21.5" cy="12" rx="1" ry="4.6"/></svg></span>
+              <span class="reach__label">Medium</span>
+              <span class="reach__address">medium.com/@Lorris02</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reach__link" href="https://dev.to/lorris02" target="_blank" rel="noopener">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 9v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zM13.5 9h-2.5v6h2.5M11 12h2M15.5 9l1.7 6 1.7-6"/></svg></span>
+              <span class="reach__label">DEV</span>
+              <span class="reach__address">dev.to/lorris02</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -248,6 +224,6 @@
     <symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
   </svg>
 
-  <script src="script.js?v=20261222"></script>
+  <script src="script.js?v=20261223"></script>
 </body>
 </html>
