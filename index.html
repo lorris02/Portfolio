@@ -2,221 +2,228 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jonathan Ilori — Aspiring AI Engineer</title>
-  <meta name="description" content="Jonathan Ilori — aspiring AI engineer building AI-powered apps, agents, and automation tools.">
-  <meta name="theme-color" content="#fafaf7">
-  <meta property="og:title" content="Jonathan Ilori — Aspiring AI Engineer">
-  <meta property="og:description" content="Jonathan Ilori — aspiring AI engineer building AI-powered apps, agents, and automation tools.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonathan Ilori | Applied AI Software Developer</title>
+  <meta name="description" content="I build software, AI apps and automation tools. See my projects, certificates and how to reach me.">
+  <link rel="canonical" href="https://jonathanilori.com/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef1f2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11171c">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jonathan Ilori">
+  <meta property="og:url" content="https://jonathanilori.com/">
+  <meta property="og:title" content="Jonathan Ilori | Applied AI Software Developer">
+  <meta property="og:description" content="I build software, AI apps and automation tools. See my projects, certificates and how to reach me.">
+  <meta property="og:image" content="https://jonathanilori.com/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jonathan Ilori, Applied AI Software Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jonathan Ilori | Applied AI Software Developer">
+  <meta name="twitter:description" content="I build software, AI apps and automation tools. See my projects, certificates and how to reach me.">
+  <meta name="twitter:image" content="https://jonathanilori.com/images/preview.png">
+  <meta name="twitter:image:alt" content="Jonathan Ilori, Applied AI Software Developer">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
-  <!-- Fonts: Newsreader (display) + Geist (body) + Geist Mono (meta) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="styles.css?v=20261223">
 
-  <link rel="stylesheet" href="styles.css?v=20261116">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Jonathan Ilori",
-    "jobTitle": "Aspiring AI Engineer",
+    "url": "https://jonathanilori.com/",
+    "jobTitle": "Applied AI Software Developer",
     "email": "mailto:ilorijonathan947@gmail.com",
     "sameAs": [
       "https://linkedin.com/in/jonathanilori",
-      "https://github.com/lorris02"
+      "https://github.com/lorris02",
+      "https://medium.com/@Lorris02",
+      "https://dev.to/lorris02"
     ]
   }
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Halftone dot texture (top of page) -->
-  <div class="halftone-top" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#main"><span class="brand__mark" aria-hidden="true">JI</span><span class="brand__name">Jonathan Ilori</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a class="nav__link" href="#projects">Projects</a>
+        <a class="nav__link" href="#certificates">Certificates</a>
+        <a class="nav__link" href="#logged-off">Logged off</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+  </header>
 
-  <main id="main-content">
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <p class="status mono"><span class="status__dot" aria-hidden="true"></span>Open to work</p>
+          <h1 class="hero__title">Jonathan Ilori</h1>
+          <p class="hero__lede">I build software, AI apps and automation tools. I'm also good at analysing and manipulating data.</p>
+          <div class="hero__actions">
+            <a class="button button--solid" href="#projects">See my projects</a>
+            <a class="button" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="hero__side">
+          <ul class="jump" aria-label="Jump to">
+            <li>
+              <a class="jump__link" href="#projects">
+                <svg class="jump__icon" viewBox="0 0 34 26" aria-hidden="true"><rect x="2" y="2" width="30" height="22" rx="4"/><path d="M12 9l-4 4 4 4M22 9l4 4-4 4"/></svg>
+                <span class="jump__text"><span class="jump__title">Projects</span><span class="jump__note">a few things I've built</span></span>
+                <span class="jump__arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+            <li>
+              <a class="jump__link" href="#gym">
+                <svg class="jump__icon" viewBox="0 0 34 26" aria-hidden="true"><path d="M2 13h30"/><rect x="6" y="5" width="4" height="16" rx="1"/><rect x="24" y="5" width="4" height="16" rx="1"/></svg>
+                <span class="jump__text"><span class="jump__title">Gym</span><span class="jump__note">what I do off screen</span></span>
+                <span class="jump__arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+            <li>
+              <a class="jump__link" href="#game">
+                <svg class="jump__icon" viewBox="0 0 34 26" aria-hidden="true"><path d="M9 5h16c4 0 6 2 7 6l1 6c1 5-4 7-7 4l-3-3h-12l-3 3c-3 3-8 1-7-4l1-6c1-4 3-6 7-6z"/><path d="M10 10v6M7 13h6"/></svg>
+                <span class="jump__text"><span class="jump__title">Game</span><span class="jump__note">add me on eFootball</span></span>
+                <span class="jump__arrow" aria-hidden="true">↓</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <!-- ==================== HERO ==================== -->
-    <section id="home" class="hero container">
-      <div class="hero-text">
-        <h1 class="hero-title">
-          jonathan <em>ilori</em>
-        </h1>
-        <p class="hero-subtitle">
-          aspiring ai engineer
+    <section class="section" id="projects">
+      <div class="critter critter--projects" data-sprite="bug" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">Projects</h2>
+          <p class="section__intro">A few projects I've built or worked on.</p>
+        </div>
+        <ol class="projects" id="project-list"></ol>
+        <p class="more reveal">Want to see more?
+          <a class="more__link" href="https://github.com/lorris02" target="_blank" rel="noopener">
+            <svg class="more__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-github"/></svg>Check out my GitHub
+          </a>
         </p>
       </div>
-
     </section>
 
-    <!-- ==================== ABOUT ==================== -->
-    <section id="about" class="about container">
-      <h2 class="section-label">about</h2>
-      <p class="editorial-p">
-        I studied <strong>Computer Programming at Georgian College</strong>, graduated with honours,
-        and made the Dean's List twice. I'm currently exploring and building
-        <strong>AI-powered apps, agents, and automation tools</strong> — the most recent is
-        <strong>Secretiaa</strong>, a company AI workspace that keeps secrets and personal data out
-        of AI chats. Take a look at my projects below, or reach out.
-      </p>
-
-      <div class="about-block">
-        <h3 class="about-heading">education</h3>
-        <ul class="about-list">
-          <li>computer programming diploma <strong>@georgian college</strong>; honours, dean's list ×2 · jan. 2025 – aug. 2026</li>
-        </ul>
-      </div>
-
-      <div class="about-block">
-        <h3 class="about-heading">interests</h3>
-        <ul class="about-list">
-          <li>ai agents, automation, web3, gaming</li>
-        </ul>
+    <section class="section" id="certificates">
+      <div class="critter critter--certificates" data-sprite="robot" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">Certificates</h2>
+          <p class="section__intro">My diploma and the courses I've done or I'm doing now.</p>
+        </div>
+        <div id="certificate-groups"></div>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS ==================== -->
-    <section id="projects" class="projects container">
-      <h2 class="section-label">projects</h2>
-      <p class="work-tagline">a few things i've built and shipped.</p>
-
-      <ul class="card-grid">
-        <li class="project-card reveal" data-index="0">
-          <p class="card-meta">C# · ASP.NET Core MVC · EF Core · SQLite</p>
-          <h3 class="card-title">Cinemax</h3>
-          <p class="card-desc">Movie review site with TMDB data for 300 movies, live search, genre filters, member reviews, admin tools, and email-confirmed accounts.</p>
-          <div class="card-links">
-            <a href="https://cinemax.jonathanilori.xyz" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--primary" aria-label="Visit Cinemax live website">Live site <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/lorris02/Cinemax" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--ghost" aria-label="View Cinemax on GitHub">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </li>
-
-        <li class="project-card reveal" data-index="1">
-          <p class="card-meta">JavaScript · Node.js · MySQL</p>
-          <h3 class="card-title">Wordloom</h3>
-          <p class="card-desc">Vocabulary learning app for collecting unfamiliar words, practising with active recall, and reviewing them over time.</p>
-          <div class="card-links">
-            <a href="https://wordloom-wfoe.onrender.com" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--primary" aria-label="Visit Wordloom live website">Live site <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/lorris02/Wordloom" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--ghost" aria-label="View Wordloom on GitHub">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </li>
-
-        <li class="project-card reveal" data-index="2">
-          <p class="card-meta">Node.js · Express · Handlebars · MongoDB</p>
-          <h3 class="card-title">TriggerLog</h3>
-          <p class="card-desc">Food and symptom journal with meal logging, severity ratings, searchable history, and light and dark themes.</p>
-          <div class="card-links">
-            <a href="https://triggerlog.onrender.com/" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--primary" aria-label="Visit TriggerLog live website">Live site <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/lorris02/Triggerlog" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--ghost" aria-label="View TriggerLog on GitHub">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </li>
-
-        <li class="project-card reveal" data-index="3">
-          <p class="card-meta">Python · FastAPI · PostgreSQL · JavaScript</p>
-          <h3 class="card-title">Secretiaa</h3>
-          <p class="card-desc">Company AI workspace that blocks secrets and masks personal data before chats reach Claude, with team chat, admin rules, and an activity log.</p>
-          <div class="card-links">
-            <a href="https://secretiaa.com" target="_blank" rel="noopener noreferrer" class="card-btn card-btn--primary" aria-label="Visit Secretiaa live website">Live site <span aria-hidden="true">↗</span></a>
-            <span class="card-badge">in progress</span>
-          </div>
-        </li>
-      </ul>
+    <section class="section section--raised" id="logged-off">
+      <div class="critter critter--logged-off" data-sprite="slime" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title">Logged off</h2>
+          <p class="section__intro">When I'm not coding, I'm resting or doing one of these two.</p>
+        </div>
+        <div class="doors reveal">
+          <article class="door door--gym" id="gym">
+            <span class="door__label mono">Lift</span>
+            <h3 class="door__title">Gym</h3>
+            <svg class="door__art" viewBox="0 0 150 90" aria-hidden="true"><path d="M40 84h70" opacity=".4"/><g><path d="M4 45h142" stroke-width="2.4"/><rect x="18" y="14" width="11" height="62" rx="3"/><rect x="31" y="24" width="8" height="42" rx="2"/><rect x="121" y="14" width="11" height="62" rx="3"/><rect x="111" y="24" width="8" height="42" rx="2"/></g></svg>
+            <p class="door__note">What I do away from the screen.</p>
+          </article>
+          <article class="door door--game" id="game">
+            <span class="door__label mono">Play</span>
+            <h3 class="door__title">Game</h3>
+            <svg class="door__art" viewBox="0 0 150 90" aria-hidden="true"><path d="M44 18h62c12 0 18 7 21 18l6 24c3 13-9 20-18 13l-12-10H47L35 73c-9 7-21 0-18-13l6-24c3-11 9-18 21-18z"/><path d="M48 36v18M39 45h18"/><circle cx="100" cy="38" r="5"/><circle cx="111" cy="50" r="5"/></svg>
+            <p class="door__note">I play eFootball. Add me: lorris26</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="contact container">
-      <h2 class="section-label">get in touch</h2>
-      <p class="editorial-p">
-        Whether it's a <strong>full-time role</strong>, <strong>freelance or contract work</strong>,
-        or just a question — my inbox is open. Reach me at
-        <strong>ilorijonathan947@gmail.com</strong>, or drop a message below.
-      </p>
-
-      <form class="contact-form" name="contact" autocomplete="on">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="contact-name">Name</label>
-            <input class="form-input" type="text" id="contact-name" name="name" placeholder="Your name" autocomplete="name" required>
-          </div>
-          <div class="form-group">
-            <label for="contact-email">Email</label>
-            <input class="form-input" type="email" id="contact-email" name="email" placeholder="you@email.com" autocomplete="email" required>
-          </div>
+    <section class="section" id="contact">
+      <div class="critter critter--contact" data-sprite="bug" aria-hidden="true"></div>
+      <div class="container contact reveal">
+        <div class="contact__intro">
+          <h2 class="contact__title">Let's connect</h2>
+          <p class="contact__lead">I'm open to full-time roles (remote or in-office), freelance or contract work and volunteer roles. You can also ask me questions about my projects or about collaborating on a project.</p>
+          <a class="button button--solid contact__resume" id="resume" hidden>Download resume <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="form-group">
-          <label for="contact-message">Message</label>
-          <textarea class="form-input" id="contact-message" name="message" placeholder="Tell me about your project…" rows="5" required></textarea>
-        </div>
-        <button type="submit" class="submit-btn">
-          <span>Send Message</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </button>
-      </form>
+        <ul class="reach">
+          <li>
+            <a class="reach__link" href="mailto:ilorijonathan947@gmail.com">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span>
+              <span class="reach__label">Email</span>
+              <span class="reach__address">ilorijonathan947@gmail.com</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reach__link" href="https://linkedin.com/in/jonathanilori" target="_blank" rel="noopener">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1-2.7 2.5-2.7s2.5 1 2.5 2.8V17"/></svg></span>
+              <span class="reach__label">LinkedIn</span>
+              <span class="reach__address">linkedin.com/in/jonathanilori</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reach__link" href="https://github.com/lorris02" target="_blank" rel="noopener">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg reach__svg--filled" viewBox="0 0 16 16"><use href="#icon-github"/></svg></span>
+              <span class="reach__label">GitHub</span>
+              <span class="reach__address">github.com/lorris02</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reach__link" href="https://medium.com/@Lorris02" target="_blank" rel="noopener">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg reach__svg--filled" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5.5"/><ellipse cx="16.5" cy="12" rx="2.7" ry="5.2"/><ellipse cx="21.5" cy="12" rx="1" ry="4.6"/></svg></span>
+              <span class="reach__label">Medium</span>
+              <span class="reach__address">medium.com/@Lorris02</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="reach__link" href="https://dev.to/lorris02" target="_blank" rel="noopener">
+              <span class="reach__icon" aria-hidden="true"><svg class="reach__svg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M5.5 9v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zM13.5 9h-2.5v6h2.5M11 12h2M15.5 9l1.7 6 1.7-6"/></svg></span>
+              <span class="reach__label">DEV</span>
+              <span class="reach__address">dev.to/lorris02</span>
+              <span class="reach__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
-
-    <!-- ==================== SIGN-OFF ==================== -->
-    <footer class="signoff container">
-      <p class="signoff-text">
-        © 2026 Jonathan Ilori
-      </p>
-    </footer>
-
   </main>
 
-  <!-- ==================== FLOATING DOCK ==================== -->
-  <nav class="dock" aria-label="Primary navigation">
-    <a href="#home" class="dock-item" aria-label="Home" title="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 12L12 3l9 9"></path>
-        <path d="M5 10v10h14V10"></path>
-      </svg>
-    </a>
+  <footer class="footer">
+    <p class="container footer__text">© 2026 Jonathan Ilori</p>
+  </footer>
 
-    <a href="#projects" class="dock-item" aria-label="Projects" title="Projects">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-      </svg>
-    </a>
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  </svg>
 
-    <a href="https://github.com/lorris02" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.92.58.1.79-.25.79-.55v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.66.8.55C20.22 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
-      </svg>
-    </a>
-
-    <a href="https://linkedin.com/in/jonathanilori" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="LinkedIn" title="LinkedIn">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
-      </svg>
-    </a>
-
-    <a href="mailto:ilorijonathan947@gmail.com" class="dock-item" aria-label="Email" title="Email">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-        <path d="m3 7 9 6 9-6"></path>
-      </svg>
-    </a>
-
-    <div class="dock-divider" aria-hidden="true"></div>
-
-    <button id="theme-toggle" class="dock-item dock-theme" aria-label="Toggle theme" title="Toggle theme">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-    </button>
-  </nav>
-
-  <script src="script.js"></script>
+  <script src="script.js?v=20261223"></script>
 </body>
 </html>
