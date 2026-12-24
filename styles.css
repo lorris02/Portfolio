@@ -459,6 +459,11 @@ p {
   border-bottom: 1px solid var(--line);
 }
 
+.project__category {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
 .project__title {
   font-size: clamp(30px, 3.4vw, 44px);
   letter-spacing: -0.035em;
