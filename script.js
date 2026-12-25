@@ -7,20 +7,20 @@ const COVERS = {
 
 const PROJECTS = [
   {
+    name: 'Orrery',
+    category: 'GitHub analytics',
+    description: 'Keep the GitHub traffic history that GitHub deletes after 14 days. It has daily views and clones for every repo, hourly checks for new and lost followers and stars, and alerts in the app or by email.',
+    stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Redis'],
+    result: 'Covered by 413 automated tests for sign-in, traffic history, follower and star checks, and email alerts.',
+    github: 'https://github.com/lorris02/orrery'
+  },
+  {
     name: 'Cinemax',
     category: 'Movie reviews',
     description: 'Browse and review 300 movies from TMDB. It has live search, genre filters, member reviews, admin tools and email-confirmed accounts.',
     stack: ['C#', 'ASP.NET Core MVC', 'EF Core', 'SQLite'],
     result: 'Covered by 61 automated MSTest tests for permissions, request security, email flows and the TMDB client.',
     github: 'https://github.com/lorris02/Cinemax'
-  },
-  {
-    name: 'Orrery',
-    category: 'GitHub analytics',
-    description: 'Orrery keeps the GitHub history that GitHub doesn’t. It saves your repo traffic past the 14-day limit, checks every hour for new and lost followers and stars, and alerts you in the app or by email.',
-    stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Redis'],
-    result: 'Live, with 413 automated tests passing.',
-    github: 'https://github.com/lorris02/orrery'
   },
   {
     name: 'Wordloom',
