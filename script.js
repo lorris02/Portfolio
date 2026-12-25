@@ -7,25 +7,28 @@ const COVERS = {
 
 const PROJECTS = [
   {
+    name: 'Orrery',
+    category: 'GitHub analytics',
+    description: 'Keep the GitHub traffic history that GitHub deletes after 14 days. It has daily views and clones for every repo, hourly checks for new and lost followers and stars, and alerts in the app or by email.',
+    stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Redis'],
+    result: 'Covered by 413 automated tests for sign-in, traffic history, follower and star checks, and email alerts.',
+    github: 'https://github.com/lorris02/orrery'
+  },
+  {
     name: 'Cinemax',
-    description: 'A movie review site with 300 movies from TMDB. It has live search, genre filters, member reviews, admin tools and email-confirmed accounts.',
+    category: 'Movie reviews',
+    description: 'Browse and review 300 movies from TMDB. It has live search, genre filters, member reviews, admin tools and email-confirmed accounts.',
     stack: ['C#', 'ASP.NET Core MVC', 'EF Core', 'SQLite'],
     result: 'Covered by 61 automated MSTest tests for permissions, request security, email flows and the TMDB client.',
     github: 'https://github.com/lorris02/Cinemax'
   },
   {
     name: 'Wordloom',
-    description: 'A vocabulary app. You save words you don’t know, practise them with active recall and review them over time.',
+    category: 'Vocabulary learning',
+    description: 'Save words you don’t know, practise them with active recall and review them over time.',
     stack: ['JavaScript', 'Node.js', 'MySQL'],
     result: '15+ features, including flashcards, quizzes, AI sentence feedback and AI stories, backed by 28 automated tests that run on every push through GitHub Actions.',
     github: 'https://github.com/lorris02/Wordloom'
-  },
-  {
-    name: 'TriggerLog',
-    description: 'A food and symptom journal. You log meals, rate your symptoms and search your history. It has light and dark themes.',
-    stack: ['Node.js', 'Express', 'Handlebars', 'MongoDB'],
-    result: 'Full create, read, update, delete and search, with each symptom rated from 1 to 10, on Express and MongoDB.',
-    github: 'https://github.com/lorris02/COMP2068JSFrameworks/tree/main/ASSIGNMENT02/TriggerLog'
   }
 ];
 
@@ -166,6 +169,7 @@ function renderProjects() {
   select('#project-list').innerHTML = PROJECTS.map((project) => `
     <li class="project reveal">
       <div>
+        <p class="project__category mono">${escapeHtml(project.category)}</p>
         <h3 class="project__title">${escapeHtml(project.name)}</h3>
         <ul class="project__stack" aria-label="Built with">${project.stack.map((name) => `<li class="tag">${escapeHtml(name)}</li>`).join('')}</ul>
       </div>
