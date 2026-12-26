@@ -28,5 +28,9 @@ export default [
   {
     files: ['script.js'],
     languageOptions: { sourceType: 'script', globals: globals.browser }
+  },
+  {
+    files: ['visit-emails/*.js'],
+    languageOptions: { globals: globals.serviceworker }
   }
 ];

@@ -337,6 +337,18 @@ function setupCurrentSection() {
   selectAll('main > section').forEach((section) => trackSection.observe(section));
 }
 
+function reportVisit() {
+  if (location.hostname !== 'jonathanilori.com') return;
+  try {
+    if (new URLSearchParams(location.search).has('me')) localStorage.setItem('skip-visits', 'yes');
+    if (localStorage.getItem('skip-visits') || sessionStorage.getItem('visit-sent')) return;
+    const source = document.referrer ? new URL(document.referrer).hostname : '';
+    if (navigator.sendBeacon('/api/visit', source)) sessionStorage.setItem('visit-sent', 'yes');
+  } catch {
+    console.warn('Visit could not be counted');
+  }
+}
+
 renderResume();
 renderCovers();
 renderProjects();
@@ -346,3 +358,4 @@ setupCritters();
 setupTheme();
 setupReveal();
 setupCurrentSection();
+reportVisit();
