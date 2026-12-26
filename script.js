@@ -12,7 +12,7 @@ const PROJECTS = [
     description: 'Keep the GitHub traffic history that GitHub deletes after 14 days. It has daily views and clones for every repo, hourly checks for new and lost followers and stars, and alerts in the app or by email.',
     stack: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Redis'],
     result: 'Covered by 413 automated tests for sign-in, traffic history, follower and star checks, and email alerts.',
-    github: 'https://github.com/lorris02/orrery'
+    github: 'https://github.com/lorriscdz/orrery'
   },
   {
     name: 'Cinemax',
@@ -20,7 +20,7 @@ const PROJECTS = [
     description: 'Browse and review 300 movies from TMDB. It has live search, genre filters, member reviews, admin tools and email-confirmed accounts.',
     stack: ['C#', 'ASP.NET Core MVC', 'EF Core', 'SQLite'],
     result: 'Covered by 61 automated MSTest tests for permissions, request security, email flows and the TMDB client.',
-    github: 'https://github.com/lorris02/Cinemax'
+    github: 'https://github.com/lorriscdz/Cinemax'
   },
   {
     name: 'Wordloom',
@@ -28,7 +28,7 @@ const PROJECTS = [
     description: 'Save words you don’t know, practise them with active recall and review them over time.',
     stack: ['JavaScript', 'Node.js', 'MySQL'],
     result: '15+ features, including flashcards, quizzes, AI sentence feedback and AI stories, backed by 28 automated tests that run on every push through GitHub Actions.',
-    github: 'https://github.com/lorris02/Wordloom'
+    github: 'https://github.com/lorriscdz/Wordloom'
   }
 ];
 
